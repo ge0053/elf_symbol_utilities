@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elf_symbol_utilities"
+version = "0.1.0"
+description = "Utilities for extracting and comparing ELF symbol information"
+authors = [
+  {name = "georg", email = ""}
+]
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["elf", "symbols", "nm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Home = ""

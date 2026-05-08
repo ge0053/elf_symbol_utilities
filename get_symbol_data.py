@@ -34,10 +34,7 @@ import sys
 import subprocess
 from collections import defaultdict
 import pprint
-try:
-    from  . import elf_symbol_types as elf
-except:
-    import elf_symbol_types as elf
+from . import elf_symbol_types as elf
 
 
 
@@ -106,12 +103,16 @@ def populate_nm_info(elf_file,nm_exe,symbols:elf.Symbol):
 
 
 
-def sort_by_size(func_dict):
+def sort_by_size(func_dict: dict):
     def size_as_int(func):
         # handle empty string: treat as zero
         if func.size=="" or func.size is None:
             return 0
-        return int(func.size,16)
+        try:
+            return int(func.size,16)
+        except Exception:
+            # if size is already an int
+            return int(func.size)
 
     # returns a list of the function_sym objects sorted by size
     return sorted(func_dict.values(), key=size_as_int)

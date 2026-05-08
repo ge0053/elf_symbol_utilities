@@ -9,8 +9,8 @@ import sys
 import subprocess
 from collections import defaultdict
 import pprint
-import elf_symbol_types as elf_type
-import get_symbol_data as elf
+from . import elf_symbol_types as elf_type
+from . import get_symbol_data as elf
 
 
 
