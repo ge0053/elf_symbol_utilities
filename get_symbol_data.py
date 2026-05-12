@@ -34,7 +34,10 @@ import sys
 import subprocess
 from collections import defaultdict
 import pprint
-from . import elf_symbol_types as elf
+try:
+    from . import elf_symbol_types as elf
+except:
+    import elf_symbol_types as elf
 
 
 

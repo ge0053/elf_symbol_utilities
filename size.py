@@ -9,8 +9,17 @@ import sys
 import subprocess
 from collections import defaultdict
 import pprint
-from . import elf_symbol_types as elf_type
-from . import get_symbol_data as elf
+import os.path
+
+try:
+    from  . import elf_symbol_types as elf_type
+except:
+    
+    import elf_symbol_types as elf_type
+try:
+    from . import get_symbol_data as elf
+except:
+    import get_symbol_data as elf
 
 
 
@@ -32,6 +41,8 @@ def parse_args():
 
 def main():
     args = parse_args()
+    if not os.path.isfile(args.elf):
+        sys.exit('no such file')
     symbols:{elf.symbol}={}
     elf.populate_nm_info(args.elf,args.nm_exe,symbols)
     filtered_symbols:list[elf.symbol]=[]
@@ -56,7 +67,11 @@ def main():
         if sym.symbolType in ("t","T","r","R"):
             text_symbols.append(sym)
             text+=sym.size
-    print(text, data,bss,text+data+bss,hex(text+data+bss),args.elf)
+    RAM=data+bss
+    ROM=text+data
+    TOTAL=RAM+ROM
+
+    print(text, data,bss,text+data+bss,hex(text+data+bss),args.elf,ROM,RAM,TOTAL)
 
 
 if __name__ == "__main__":
